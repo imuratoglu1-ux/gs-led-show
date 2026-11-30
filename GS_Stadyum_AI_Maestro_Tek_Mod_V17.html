@@ -1,0 +1,217 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#111014"><title>GS Stadyum · AI Maestro V17</title><style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#111014;color:#fff;font:16px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}main{max-width:650px;margin:auto;padding:23px 18px 45px}h1{font-size:27px;line-height:1.2;margin:6px 0 8px}.sub{color:#b9b6bf;font-size:14px;line-height:1.55}.stripe{height:9px;border-radius:20px;background:linear-gradient(90deg,#d60000 0%,#d60000 50%,#ffcf00 50%,#ffcf00 100%);margin:17px 0 23px}section{background:#242228;border:1px solid #3b383f;border-radius:16px;padding:17px;margin:13px 0}h2{font-size:16px;margin:0 0 12px}button{background:#e8b921;color:#1b1510;border:0;border-radius:12px;font:700 16px inherit;font-size:16px;font-weight:700;padding:15px 12px;cursor:pointer;width:100%;margin:7px 0}button:disabled{opacity:.42}button.secondary{background:#3b3941;color:white}button.danger{background:#ab2b2b;color:white}label{display:block;font-size:14px;color:#e0dbe5;margin:7px 0}input[type=file]{width:100%;font-size:13px;color:#ddd;margin-top:7px}input[type=range]{width:100%}.status{padding:12px;border-radius:11px;background:#151416;color:#f2d26b;white-space:pre-wrap;font-size:14px;line-height:1.5}#light{height:75px;border-radius:16px;background:#581010;transition:background .08s;box-shadow:0 0 30px #b3080830 inset}audio{width:100%;margin-top:10px}small{color:#c6c0ca;display:block;line-height:1.5}.row{display:flex;gap:8px}.row>button{flex:1}#timeline{font-variant-numeric:tabular-nums;font-size:26px;text-align:center;font-weight:700;margin:10px 0}#currentTrack{color:#ffd958;font-size:15px;text-align:center}ol{padding-left:20px}li{padding:5px 0}a{color:#ffcd45}
+#songs{list-style:none;padding:0;margin:0}#songs li{padding:0}#songs button{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:#3b3941;color:#fff;font-size:14px}#songs button small{flex-shrink:0;color:#ffd958;font-variant-numeric:tabular-nums}#songs button[aria-current="true"]{background:#614719;outline:1px solid #ffd958}#nightOverlay{position:fixed;inset:0;background:#000;z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column;gap:15px;text-align:center;padding:30px;touch-action:manipulation}#nightOverlay.active{display:flex}#nightOverlay button{max-width:280px;background:#292323;color:#eee;border:1px solid #555}#nightOverlay .dim{color:#555;font-size:13px}#nightDot{width:7px;height:7px;border-radius:50%;background:#b28b22;box-shadow:0 0 6px #71420d}#sleepStatus{margin-top:9px}
+
+/* GS STADYUM AI MAESTRO V17 — kırmızı ana sahne, yedi marş */
+.fx-section{position:relative;overflow:hidden;background:linear-gradient(145deg,#32191e,#211f28 65%,#35251b);border:1px solid #80613c;box-shadow:0 12px 35px #0003}
+.fx-section:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#d81c29 0 48%,#ffd136 52% 100%)}
+.fx-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}.fx-icon{width:43px;height:43px;display:grid;place-items:center;background:#432024;border:1px solid #987143;border-radius:13px;font-size:23px}
+.fx-head h2{margin:0;font-size:19px}.fx-sub{margin:2px 0 0;color:#d5cad0;font-size:12px}
+.fx-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}
+.fx-modes button{min-height:79px;line-height:1.25;margin:0;padding:10px 5px;font-size:13px;color:#f2e7df;border:1px solid #6b5150;background:#3c3035}
+.fx-modes button[aria-pressed="true"]{background:linear-gradient(125deg,#931721,#d42523 47%,#c29123);color:#fff;border-color:#ffd46a;box-shadow:0 0 0 1px #ffcf6280 inset,0 0 18px #da541c4d}
+.fx-modes button span{display:block;font-size:21px;margin-bottom:6px}
+.fx-monitor{margin:16px 0 8px;padding:12px;border-radius:14px;background:#0a090c;border:1px solid #534135;box-shadow:inset 0 0 18px #000}
+.fx-lamps{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;margin:6px 0 10px}
+.fx-lamps i{display:block;height:19px;border-radius:4px;background:#8e131d;box-shadow:0 0 7px #d21b3244;transition:background .11s,box-shadow .11s}
+.fx-caption{font-size:11px;color:#b6aab0;text-align:center}
+.fx-notice{font-size:12px;line-height:1.55;color:#cfc1c3}
+.fx-active{font-size:13px;color:#ffe08e;margin-top:12px}
+@media(max-width:420px){.fx-modes button{font-size:12px;min-height:85px}.fx-lamps{gap:3px}.fx-lamps i{height:15px}}
+.maestro-only{margin:14px 0;padding:14px 12px;border:1px solid #e1ae45;border-radius:14px;background:linear-gradient(110deg,#80101e,#b21b24 70%,#aa7e1d);font-size:17px}.maestro-only small{display:block;margin-top:7px;font-size:12px;line-height:1.5;color:#ffebbb}
+</style></head><body><main><h1>🔴 GS 7 Marş <span style="color:#ffcb18">🟡 LED Gösterisi</span></h1><div class="sub">Hazırlanan ritim zamanlarıyla senkron gösteri · Bluetooth FFF0 / FFF3 · Safari beacio · Tek tuş · Tek Mod AI Maestro · Ses analizindeki ritim çizelgesi · Akıllı Bluetooth ön gönderim</div><div class="stripe"></div>
+<section><h2>Önce</h2><small>Bu sayfayi iPhone Safari uygulamasinda ac. Ucretsiz WebBLE Safari uzantisi acik olmali. Muzik dosyasini sec, Bluetooth'a baglan; sonra tek ▶ dugmesi muzik ve isiklari birlikte baslatir. Ilk Bluetooth cihazi secimi iOS izni gerektirir.</small></section><section><h2>1 · Bluetooth bağlantısı</h2><button id="connect">ELK-BLEDOM’a bağlan</button><button id="connectAll" class="secondary">Alternatif: Tüm cihazları göster</button><div class="status" id="conn">Bağlı değil. Glow ve BlueTea bağlantısını kapatıp Bluetooth iznini ver.</div></section>
+<section><h2>2 · 7 marşlık MP3 dosyası</h2><label>GS_Yedi_Mars.mp3 dosyasını seç<input id="audioFile" type="file" accept="audio/*,.mp3"></label><audio id="audio" controls preload="metadata"></audio><small>Dosya cihazından açılır; internete yüklenmez. Müzik ve ışık aynı sayfadan başlar.</small></section>
+<section><h2>3 · Işık gösterisi</h2><div id="light"></div><div id="timeline">00:00 / 24:18</div><div id="currentTrack">İntikam Marşı</div><button id="start" disabled>▶ Müziği ve ışıkları başlat</button><div class="row"><button id="pause" class="secondary">⏸ Duraklat</button><button id="stop" class="danger">■ Durdur</button></div><div class="status" id="info">Başlamak için önce LED'e bağlan ve MP3'ü seç.</div><label>En az renk komutu aralığı: <strong id="rateLabel">180 ms</strong><input id="rate" type="range" min="200" max="600" step="10" value="300"></label><small>Yeni koreografide sabit zamanlı renkler ve kırmızıya otomatik dönüş vardır. Varsayılan 300 ms. Bluetooth yavaşsa 350–450 ms seç. Bluetooth nedeniyle video ile birebir kare hassasiyeti garanti değildir.</small></section>
+
+<section class="fx-section" id="effects">
+ <div class="fx-head"><div class="fx-icon">🦁</div><div><h2>AI MAESTRO · STADYUM GÖSTERİSİ</h2><p class="fx-sub">Kırmızı öncelikli · 7 marşın tamamı müziğe göre işlendi</p></div></div>
+ <div class="maestro-only">🦁 <strong>AI MAESTRO · TEK MOD</strong><small>Kırmızı ana sahne · Sarı yalnızca müziğin güçlü vuruşlarında · 7 marş baştan sona özel koreografi</small></div>
+ <div class="fx-monitor"><div class="fx-lamps" id="fxLamps" aria-hidden="true"></div><div class="fx-caption">Ekran animasyonu temsili · Gerçek şerit tümüyle aynı renkte yanar</div></div>
+ <div class="fx-active" id="fxInfo">🦁 AI Maestro: Kırmızı ana renk; güçlü müzik vurgularında 0,52 saniyelik sarı patlama ve tekrar kırmızıya dönüş.</div>
+ <label>Genel parlaklık: <strong id="fxPowerLabel">%100</strong><input type="range" id="fxPower" min="70" max="100" step="10" value="100"></label>
+ <p class="fx-notice">Tek profesyonel mod. Yedi marşın tümünde kırmızı ana renktir, sarı seçilmiş vuruşlarda kısa süre parlar. Bluetooth hızı fiziksel senkronizasyonu sınırlayabilir.</p>
+</section>
+<section><h2>5 · Otomatik Ekran Açık Tutma ve Karanlık Mod</h2><small>Gösteri başlatıldığında otomatik olarak ekran açık tutma izni istenir. Telefonun Ayarlar menüsündeki Otomatik Kilit süresi DEĞİŞMEZ; gösteri durunca normal davranışına döner. İstersen ayrıca ekranı siyaha yakın yapmak için Karanlık Stadyum Modu düğmesine basabilirsin. Güç tuşuyla elle kilitleme: iOS, Bluetooth ritim komutlarını durdurabilir.</small><button id="nightMode">🌙 Karanlık Stadyum Modunu Aç</button><div class="status" id="sleepStatus">Henüz etkin değil.</div></section>
+<section><h2>Gösteri istatistiği</h2><div class="status" id="stats">Henüz başlamadı · 0 komut</div><small>Yalnızca LED’e gerçekten gönderilen komutlar sayılır. Ses analizi ritim noktaları Bluetooth kapasitesinden daha sık olabilir; fiziksel LED’in bağlantı sınırı vardır.</small></section>
+<section><h2>4 · Müzik / ışık senkron ayarı</h2>
+<small>Gecikmeyi müzik çalarken de değiştirebilirsin. Işık müzikten sonra geliyorsa değeri ARTIR (+); ışık erkense AZALT (-). Değişiklik hemen uygulanır. Müzik dosyasını yeniden seçmeye gerek yok.</small>
+<label>LED komutunu önden gönder: <strong id="offsetLabel">+150 ms</strong><input id="offset" type="range" min="-500" max="800" step="25" value="150"></label>
+<div class="row"><button id="minusOffset" class="secondary">−50 ms</button><button id="plusOffset" class="secondary">+50 ms</button><button id="resetOffset" class="secondary">Sıfırla</button></div>
+<small id="offsetHelp">+150 ms: Bluetooth gecikmesine karşı ışık komutlarını biraz erken gönderir. İhtiyaç halinde değiştir.</small>
+</section>
+<section><h2>Bağlantı ve renk testi</h2><div class="row"><button id="red" class="danger" disabled>Kırmızı</button><button id="gold" disabled>Sarı</button></div><button class="secondary" id="amber" disabled>Maç izleme: Sıcak Amber %20</button><small>Bu renk komutları yalnızca bağlandığın ELK-BLEDOM cihazına gönderilir.</small></section>
+<section><h2>Marş seç</h2><small>Bir marşa dokunarak başlangıcına geç. Gösteri çalıyorsa müzik ve LED birlikte devam eder; duraklatılmışsa Başlat ile devam et.</small><ol id="songs"></ol></section>
+<section><h2>Bilmen gerekenler</h2><small>Bu sayfa yalnızca HTTPS üzerinden Safari uygulamasinda beacio uzantisi etkinlestirilerek calisir. Yerel HTML yerine HTTPS ile acilmalidir. Gösteri başlayınca ekran açık tutma otomatik denenir; istersen Karanlık Stadyum Modunu kullan. Safari'yi ön planda ve telefonu LED'e yakın tut. Gerçek ekran kilidinde LED komutları durabilir. Kirmizi ve sari HEX komutlari BlueTea ile fiziksel olarak dogrulandi. Safari beacio baglantisi kullanici tarafindan test edilip calistirildi. Bluetooth bağlantısı koparsa müzik sürse bile ışıklar durabilir. Ritim olaylari onizleme ile aynidir; fiziksel LED Bluetooth aktarimi nedeniyle tum hizli vurulari oynatamayabilir. Komutlar ortalama 150 ms onden gonderilir; LED gerideyse degeri artir, ondeyse dusur.</small></section>
+</main><div id="nightOverlay" role="dialog" aria-label="Karanlık Stadyum Modu"><div id="nightDot"></div><div class="dim">Stadyum modu açık · ekran kilitli değil</div><button id="nightExit" type="button">Ekranı geri aç</button><div class="dim" id="nightOverlayStatus">Müzik ve LED kontrolü devam ediyor.</div></div><script>
+'use strict';
+const CUES=[[0,"R",81],[3400,"R",81],[4920,"G",68],[5440,"R",78],[8840,"R",81],[10000,"G",71],[10520,"R",82],[13920,"R",81],[14400,"G",71],[14920,"R",83],[18320,"R",81],[18760,"G",72],[19280,"R",84],[20920,"G",72],[21440,"R",84],[23120,"G",72],[23640,"R",83],[25280,"G",72],[25800,"R",84],[27480,"G",72],[28000,"R",84],[30760,"G",72],[31280,"R",83],[32920,"G",72],[33440,"R",84],[35120,"G",72],[35640,"R",84],[37280,"G",72],[37800,"R",83],[39480,"G",72],[40000,"R",84],[41640,"G",72],[42160,"R",84],[43840,"G",72],[44360,"R",84],[46040,"G",72],[46560,"R",84],[48200,"G",72],[48720,"R",84],[50400,"G",72],[50920,"R",84],[52560,"G",72],[53080,"R",83],[54760,"G",72],[55280,"R",84],[58040,"G",72],[58560,"R",83],[61280,"G",72],[61800,"R",84],[63480,"G",72],[64000,"R",84],[65680,"G",72],[66200,"R",84],[68920,"G",72],[69440,"R",84],[71120,"G",72],[71640,"R",84],[73320,"G",72],[73840,"R",83],[75480,"G",72],[76000,"R",84],[77680,"G",72],[78200,"R",83],[79840,"G",72],[80360,"R",84],[82040,"G",72],[82560,"R",84],[84200,"G",72],[84720,"R",84],[87480,"G",72],[88000,"R",84],[89680,"G",72],[90200,"R",84],[92960,"G",72],[93480,"R",83],[96200,"G",72],[96720,"R",83],[98400,"G",72],[98920,"R",84],[102320,"R",81],[102760,"G",71],[103280,"R",83],[104920,"G",72],[105440,"R",84],[107120,"G",72],[107640,"R",84],[109280,"G",72],[109800,"R",84],[112560,"G",72],[113080,"R",83],[114760,"G",72],[115280,"R",84],[116960,"G",72],[117480,"R",83],[119120,"G",72],[119640,"R",84],[121280,"G",72],[121800,"R",83],[123480,"G",72],[124000,"R",84],[125680,"G",72],[126200,"R",84],[127840,"G",72],[128360,"R",84],[131120,"G",72],[131640,"R",84],[133320,"G",72],[133840,"R",84],[135480,"G",72],[136000,"R",84],[137680,"G",72],[138200,"R",84],[141600,"R",81],[142040,"G",70],[142560,"R",82],[145960,"R",81],[146400,"G",72],[146920,"R",83],[151755,"R",81],[151975,"R",81],[155375,"R",81],[158240,"G",67],[158760,"R",78],[162160,"R",81],[162600,"G",70],[163120,"R",81],[166520,"R",81],[166960,"G",68],[167480,"R",79],[170880,"R",81],[173040,"G",70],[173560,"R",81],[175640,"G",72],[176160,"R",83],[179560,"R",81],[180000,"G",71],[180520,"R",83],[182640,"G",72],[183160,"R",83],[186960,"G",71],[187480,"R",83],[190880,"R",81],[191320,"G",69],[191840,"R",80],[195240,"R",81],[196480,"G",68],[197000,"R",78],[200400,"R",81],[200840,"G",71],[201360,"R",83],[204760,"R",81],[206960,"G",68],[207480,"R",79],[208720,"G",72],[209240,"R",84],[210440,"G",72],[210960,"R",84],[212200,"G",72],[212720,"R",84],[213920,"G",72],[214440,"R",84],[215640,"G",72],[216160,"R",83],[217400,"G",72],[217920,"R",84],[219160,"G",72],[219680,"R",84],[220880,"G",72],[221400,"R",83],[222640,"G",72],[223160,"R",83],[226120,"G",72],[226640,"R",84],[227840,"G",72],[228360,"R",83],[230440,"G",72],[230960,"R",83],[234360,"R",81],[234800,"G",72],[235320,"R",84],[239120,"G",71],[239640,"R",83],[241760,"G",72],[242280,"R",83],[246080,"G",72],[246600,"R",83],[250000,"R",81],[252160,"G",69],[252680,"R",80],[256080,"R",81],[256520,"G",72],[257040,"R",83],[260000,"G",72],[260520,"R",84],[261760,"G",72],[262280,"R",84],[263480,"G",72],[264000,"R",84],[265240,"G",72],[265760,"R",83],[266960,"G",72],[267480,"R",84],[268720,"G",72],[269240,"R",84],[270440,"G",72],[270960,"R",83],[272200,"G",72],[272720,"R",84],[273920,"G",72],[274440,"R",84],[275680,"G",72],[276200,"R",83],[277400,"G",72],[277920,"R",84],[279160,"G",72],[279680,"R",84],[280880,"G",72],[281400,"R",84],[284800,"R",81],[285240,"G",71],[285760,"R",83],[289560,"G",69],[290080,"R",80],[293480,"R",81],[293920,"G",71],[294440,"R",83],[297840,"R",81],[298280,"G",72],[298800,"R",83],[302600,"G",71],[303120,"R",82],[306520,"R",81],[306960,"G",71],[307480,"R",82],[310880,"R",81],[311320,"G",71],[311840,"R",83],[315640,"G",72],[316160,"R",83],[318680,"G",72],[319200,"R",83],[322600,"G",72],[323120,"R",83],[324360,"G",72],[324880,"R",84],[326080,"G",72],[326600,"R",84],[327840,"G",72],[328360,"R",83],[329560,"G",72],[330080,"R",84],[331320,"G",73],[331840,"R",84],[333040,"G",72],[333560,"R",84],[335240,"G",72],[335760,"R",83],[336960,"G",72],[337480,"R",83],[339120,"G",72],[339640,"R",84],[340880,"G",72],[341400,"R",84],[342600,"G",72],[343120,"R",83],[344360,"G",72],[344880,"R",84],[346120,"G",72],[346640,"R",84],[347840,"G",72],[348360,"R",84],[355463,"R",81],[355683,"R",81],[359083,"R",81],[360400,"G",68],[360920,"R",78],[364320,"R",81],[365080,"G",68],[365600,"R",79],[369000,"R",81],[369760,"G",68],[370280,"R",79],[373680,"R",81],[374400,"G",68],[374920,"R",79],[378320,"R",81],[379040,"G",70],[379560,"R",82],[381840,"G",71],[382360,"R",83],[384160,"G",72],[384680,"R",83],[386480,"G",72],[387000,"R",84],[388840,"G",72],[389360,"R",84],[391160,"G",72],[391680,"R",83],[393480,"G",71],[394000,"R",83],[395800,"G",71],[396320,"R",83],[400040,"G",69],[400560,"R",80],[401640,"G",72],[402160,"R",84],[403960,"G",72],[404480,"R",84],[406280,"G",72],[406800,"R",84],[408640,"G",72],[409160,"R",84],[410960,"G",72],[411480,"R",84],[413280,"G",71],[413800,"R",83],[415600,"G",72],[416120,"R",83],[419520,"R",81],[420280,"G",69],[420800,"R",80],[424200,"R",81],[424960,"G",71],[425480,"R",82],[426560,"G",71],[427080,"R",83],[428880,"G",71],[429400,"R",83],[433120,"G",69],[433640,"R",80],[437320,"G",69],[437840,"R",80],[438920,"G",72],[439440,"R",84],[441240,"G",72],[441760,"R",84],[443600,"G",72],[444120,"R",84],[445920,"G",72],[446440,"R",84],[448240,"G",72],[448760,"R",84],[450560,"G",71],[451080,"R",83],[452880,"G",72],[453400,"R",83],[457120,"G",70],[457640,"R",81],[461040,"R",81],[461800,"G",68],[462320,"R",79],[465720,"R",81],[466160,"G",67],[466680,"R",78],[470080,"R",81],[470800,"G",68],[471320,"R",78],[475040,"G",72],[475560,"R",83],[477360,"G",72],[477880,"R",84],[479720,"G",72],[480240,"R",84],[482040,"G",72],[482560,"R",84],[484360,"G",72],[484880,"R",84],[486680,"G",72],[487200,"R",83],[489000,"G",72],[489520,"R",84],[491480,"G",71],[492000,"R",82],[493240,"G",71],[493760,"R",83],[495560,"G",71],[496080,"R",82],[497880,"G",71],[498400,"R",83],[500240,"G",71],[500760,"R",83],[502560,"G",71],[503080,"R",83],[504880,"G",71],[505400,"R",83],[506640,"G",71],[507160,"R",82],[508360,"G",71],[508880,"R",83],[510000,"G",71],[510520,"R",82],[512320,"G",72],[512840,"R",83],[514640,"G",72],[515160,"R",84],[517000,"G",72],[517520,"R",84],[519320,"G",72],[519840,"R",84],[521640,"G",72],[522160,"R",84],[523960,"G",72],[524480,"R",83],[526280,"G",72],[526800,"R",84],[532608,"R",81],[532828,"R",81],[536228,"R",81],[537240,"G",67],[537760,"R",78],[541160,"R",81],[542920,"G",67],[543440,"R",78],[546840,"R",81],[547440,"G",68],[547960,"R",78],[551360,"R",81],[552840,"G",68],[553360,"R",79],[557120,"G",69],[557640,"R",80],[561400,"G",70],[561920,"R",81],[564080,"G",72],[564600,"R",84],[566800,"G",72],[567320,"R",84],[569520,"G",72],[570040,"R",84],[573440,"R",81],[574040,"G",71],[574560,"R",83],[578080,"G",72],[578600,"R",84],[580360,"G",72],[580880,"R",84],[582600,"G",72],[583120,"R",84],[586520,"R",81],[587120,"G",69],[587640,"R",80],[591040,"R",81],[591520,"G",68],[592040,"R",79],[595440,"R",81],[595880,"G",68],[596400,"R",79],[599800,"R",81],[600760,"G",68],[601280,"R",79],[604960,"G",69],[605480,"R",80],[606960,"G",72],[607480,"R",84],[610360,"G",72],[610880,"R",84],[612800,"G",72],[613320,"R",84],[614640,"G",72],[615160,"R",84],[617320,"G",72],[617840,"R",84],[620040,"G",72],[620560,"R",84],[623640,"G",72],[624160,"R",83],[627240,"G",72],[627760,"R",83],[629520,"G",72],[630040,"R",84],[631320,"G",72],[631840,"R",84],[633120,"G",72],[633640,"R",84],[635640,"G",72],[636160,"R",84],[637640,"G",72],[638160,"R",83],[639880,"G",73],[640400,"R",84],[641680,"G",72],[642200,"R",84],[643960,"G",72],[644480,"R",83],[645760,"G",72],[646280,"R",84],[647560,"G",72],[648080,"R",84],[649360,"G",72],[649880,"R",84],[651160,"G",72],[651680,"R",83],[652960,"G",72],[653480,"R",84],[654800,"G",72],[655320,"R",84],[656600,"G",72],[657120,"R",84],[658400,"G",72],[658920,"R",84],[662320,"R",81],[662920,"G",69],[663440,"R",80],[666840,"R",81],[667320,"G",69],[667840,"R",79],[671240,"R",81],[671680,"G",68],[672200,"R",79],[675600,"R",81],[676560,"G",68],[677080,"R",79],[680760,"G",69],[681280,"R",79],[682760,"G",72],[683280,"R",84],[686160,"G",72],[686680,"R",84],[688160,"G",72],[688680,"R",83],[690400,"G",72],[690920,"R",84],[693120,"G",72],[693640,"R",84],[695840,"G",72],[696360,"R",84],[699440,"G",72],[699960,"R",84],[703040,"G",72],[703560,"R",84],[705320,"G",72],[705840,"R",83],[707120,"G",72],[707640,"R",84],[708920,"G",72],[709440,"R",84],[710720,"G",72],[711240,"R",84],[712520,"G",73],[713040,"R",84],[714320,"G",72],[714840,"R",84],[716120,"G",73],[716640,"R",84],[717920,"G",72],[718440,"R",84],[719760,"G",72],[720280,"R",84],[721520,"G",72],[722040,"R",84],[723360,"G",72],[723880,"R",84],[725160,"G",72],[725680,"R",84],[726960,"G",72],[727480,"R",83],[728760,"G",72],[729280,"R",84],[730560,"G",72],[731080,"R",84],[732360,"G",72],[732880,"R",84],[734200,"G",72],[734720,"R",84],[736680,"G",72],[737200,"R",84],[738240,"G",72],[738760,"R",83],[740960,"G",72],[741480,"R",84],[743640,"G",72],[744160,"R",84],[746360,"G",72],[746880,"R",84],[749960,"G",72],[750480,"R",83],[753560,"G",72],[754080,"R",83],[755840,"G",72],[756360,"R",84],[758520,"G",73],[759040,"R",84],[760120,"G",72],[760640,"R",84],[768500,"R",81],[768720,"R",81],[772120,"R",81],[773520,"G",68],[774040,"R",78],[777440,"R",81],[778680,"G",67],[779200,"R",78],[782600,"R",81],[784240,"G",67],[784760,"R",78],[788160,"R",81],[788960,"G",67],[789480,"R",78],[793240,"G",67],[793760,"R",78],[797160,"R",81],[797960,"G",71],[798480,"R",83],[799680,"G",72],[800200,"R",84],[802240,"G",72],[802760,"R",83],[803960,"G",72],[804480,"R",84],[808240,"G",70],[808760,"R",81],[809960,"G",72],[810480,"R",84],[811680,"G",72],[812200,"R",84],[813400,"G",72],[813920,"R",83],[815520,"G",72],[816040,"R",84],[817240,"G",72],[817760,"R",83],[819840,"G",72],[820360,"R",83],[821960,"G",72],[822480,"R",84],[824520,"G",72],[825040,"R",83],[826240,"G",72],[826760,"R",83],[827960,"G",72],[828480,"R",83],[829680,"G",72],[830200,"R",83],[831800,"G",72],[832320,"R",83],[835240,"G",72],[835760,"R",83],[836960,"G",72],[837480,"R",83],[838680,"G",72],[839200,"R",83],[842960,"G",72],[843480,"R",83],[844680,"G",72],[845200,"R",83],[848520,"G",72],[849040,"R",84],[851520,"G",72],[852040,"R",83],[853240,"G",72],[853760,"R",83],[856680,"G",72],[857200,"R",83],[858400,"G",72],[858920,"R",83],[862240,"G",72],[862760,"R",83],[863960,"G",72],[864480,"R",84],[865680,"G",72],[866200,"R",83],[869960,"G",70],[870480,"R",81],[871680,"G",72],[872200,"R",83],[873400,"G",72],[873920,"R",84],[875960,"G",72],[876480,"R",84],[878520,"G",72],[879040,"R",83],[882440,"R",81],[883160,"G",68],[883680,"R",78],[887080,"R",81],[888760,"G",68],[889280,"R",79],[893080,"G",68],[893600,"R",79],[897400,"G",70],[897920,"R",82],[901680,"G",71],[902200,"R",83],[905960,"G",68],[906480,"R",78],[908520,"G",72],[909040,"R",83],[910240,"G",72],[910760,"R",83],[911960,"G",72],[912480,"R",83],[913680,"G",72],[914200,"R",84],[917960,"G",70],[918480,"R",81],[919680,"G",72],[920200,"R",84],[921400,"G",72],[921920,"R",83],[924400,"G",72],[924920,"R",83],[926120,"G",72],[926640,"R",83],[927800,"G",72],[928320,"R",83],[929960,"G",72],[930480,"R",83],[931680,"G",72],[932200,"R",84],[934240,"G",72],[934760,"R",84],[935960,"G",72],[936480,"R",84],[937680,"G",72],[938200,"R",83],[939400,"G",72],[939920,"R",83],[941520,"G",72],[942040,"R",83],[944520,"G",72],[945040,"R",83],[946240,"G",72],[946760,"R",83],[948400,"G",72],[948920,"R",83],[952680,"G",72],[953200,"R",83],[955240,"G",72],[955760,"R",83],[956960,"G",72],[957480,"R",83],[961240,"G",72],[961760,"R",83],[962960,"G",72],[963480,"R",83],[965080,"G",72],[965600,"R",83],[967680,"G",72],[968200,"R",83],[969360,"G",72],[969880,"R",83],[971960,"G",72],[972480,"R",83],[973680,"G",72],[974200,"R",83],[975400,"G",72],[975920,"R",83],[979680,"G",71],[980200,"R",83],[981400,"G",72],[981920,"R",83],[983080,"G",72],[983600,"R",83],[985680,"G",72],[986200,"R",84],[988240,"G",72],[988760,"R",83],[992160,"R",81],[992880,"G",68],[993400,"R",78],[996800,"R",81],[998480,"G",68],[999000,"R",79],[1002800,"G",68],[1003320,"R",79],[1007120,"G",70],[1007640,"R",82],[1011400,"G",71],[1011920,"R",83],[1015320,"R",81],[1016080,"G",68],[1016600,"R",78],[1023943,"R",81],[1024163,"R",81],[1027563,"R",81],[1028680,"G",68],[1029200,"R",79],[1033000,"G",68],[1033520,"R",79],[1036920,"R",81],[1039840,"G",68],[1040360,"R",79],[1043760,"R",81],[1044200,"G",68],[1044720,"R",79],[1048120,"R",81],[1050200,"G",68],[1050720,"R",79],[1054520,"G",69],[1055040,"R",80],[1058440,"R",81],[1060440,"G",69],[1060960,"R",79],[1064360,"R",81],[1067320,"G",68],[1067840,"R",79],[1071240,"R",81],[1072160,"G",68],[1072680,"R",78],[1076080,"R",81],[1077600,"G",68],[1078120,"R",79],[1081000,"G",72],[1081520,"R",84],[1083320,"G",72],[1083840,"R",83],[1086160,"G",72],[1086680,"R",84],[1088440,"G",72],[1088960,"R",83],[1092360,"R",81],[1093000,"G",72],[1093520,"R",83],[1096160,"G",72],[1096680,"R",84],[1099600,"G",72],[1100120,"R",83],[1101600,"G",72],[1102120,"R",83],[1103320,"G",72],[1103840,"R",84],[1107240,"R",81],[1108440,"G",72],[1108960,"R",83],[1110160,"G",72],[1110680,"R",84],[1111880,"G",72],[1112400,"R",84],[1113560,"G",72],[1114080,"R",84],[1117040,"G",72],[1117560,"R",84],[1120440,"G",72],[1120960,"R",83],[1122160,"G",72],[1122680,"R",84],[1123880,"G",72],[1124400,"R",84],[1125600,"G",72],[1126120,"R",84],[1127320,"G",72],[1127840,"R",84],[1129040,"G",72],[1129560,"R",84],[1130760,"G",72],[1131280,"R",84],[1132440,"G",72],[1132960,"R",84],[1134160,"G",72],[1134680,"R",84],[1135880,"G",72],[1136400,"R",84],[1137600,"G",73],[1138120,"R",84],[1139320,"G",72],[1139840,"R",84],[1141000,"G",73],[1141520,"R",84],[1142760,"G",72],[1143280,"R",84],[1144440,"G",72],[1144960,"R",84],[1146160,"G",72],[1146680,"R",84],[1147880,"G",73],[1148400,"R",84],[1151800,"R",81],[1153040,"G",70],[1153560,"R",81],[1156960,"R",81],[1157920,"G",68],[1158440,"R",79],[1161840,"R",81],[1162880,"G",69],[1163400,"R",80],[1165000,"G",72],[1165520,"R",84],[1166760,"G",72],[1167280,"R",84],[1168440,"G",72],[1168960,"R",84],[1170160,"G",72],[1170680,"R",84],[1171880,"G",72],[1172400,"R",84],[1173600,"G",72],[1174120,"R",84],[1175320,"G",72],[1175840,"R",84],[1177040,"G",72],[1177560,"R",84],[1178720,"G",73],[1179240,"R",84],[1180440,"G",72],[1180960,"R",84],[1182160,"G",72],[1182680,"R",84],[1183880,"G",72],[1184400,"R",84],[1185600,"G",72],[1186120,"R",84],[1187320,"G",72],[1187840,"R",84],[1189040,"G",72],[1189560,"R",84],[1193320,"G",69],[1193840,"R",80],[1195880,"G",72],[1196400,"R",84],[1199320,"G",72],[1199840,"R",84],[1202720,"G",72],[1203240,"R",83],[1205880,"G",72],[1206400,"R",84],[1207880,"G",72],[1208400,"R",83],[1209600,"G",72],[1210120,"R",83],[1211320,"G",72],[1211840,"R",83],[1213040,"G",72],[1213560,"R",84],[1216960,"R",81],[1217880,"G",69],[1218400,"R",80],[1219880,"G",72],[1220400,"R",84],[1221600,"G",72],[1222120,"R",84],[1223280,"G",72],[1223800,"R",84],[1226720,"G",72],[1227240,"R",83],[1230160,"G",72],[1230680,"R",83],[1231880,"G",72],[1232400,"R",84],[1233600,"G",72],[1234120,"R",84],[1235320,"G",72],[1235840,"R",84],[1237040,"G",72],[1237560,"R",84],[1238720,"G",72],[1239240,"R",83],[1240440,"G",72],[1240960,"R",84],[1242160,"G",72],[1242680,"R",84],[1243880,"G",72],[1244400,"R",84],[1245600,"G",72],[1246120,"R",84],[1247320,"G",73],[1247840,"R",84],[1249040,"G",72],[1249560,"R",84],[1250720,"G",73],[1251240,"R",84],[1252440,"G",72],[1252960,"R",84],[1254160,"G",72],[1254680,"R",84],[1255880,"G",72],[1256400,"R",84],[1257600,"G",72],[1258120,"R",84],[1261520,"R",81],[1262760,"G",70],[1263280,"R",81],[1266680,"R",81],[1267640,"G",68],[1268160,"R",79],[1271560,"R",81],[1272600,"G",69],[1273120,"R",80],[1274720,"G",72],[1275240,"R",84],[1276440,"G",72],[1276960,"R",84],[1278160,"G",72],[1278680,"R",84],[1279880,"G",72],[1280400,"R",84],[1281600,"G",72],[1282120,"R",84],[1283320,"G",72],[1283840,"R",84],[1285040,"G",72],[1285560,"R",84],[1286760,"G",72],[1287280,"R",84],[1288440,"G",73],[1288960,"R",84],[1290160,"G",72],[1290680,"R",84],[1291880,"G",72],[1292400,"R",84],[1293600,"G",72],[1294120,"R",84],[1295320,"G",72],[1295840,"R",84],[1297040,"G",72],[1297560,"R",84],[1298720,"G",72],[1299240,"R",84],[1300440,"G",72],[1300960,"R",84],[1302160,"G",73],[1302680,"R",84],[1303880,"G",72],[1304400,"R",84],[1305600,"G",72],[1306120,"R",84],[1307320,"G",72],[1307840,"R",84],[1309040,"G",72],[1309560,"R",84],[1310760,"G",72],[1311280,"R",84],[1312440,"G",72],[1312960,"R",84],[1314160,"G",72],[1314680,"R",84],[1315880,"G",72],[1316400,"R",84],[1319800,"R",81],[1320480,"G",68],[1321000,"R",78],[1325895,"R",81],[1326115,"R",81],[1329600,"G",72],[1330120,"R",83],[1331280,"G",72],[1331800,"R",84],[1333000,"G",72],[1333520,"R",83],[1335320,"G",72],[1335840,"R",84],[1338520,"G",72],[1339040,"R",83],[1342760,"G",71],[1343280,"R",82],[1347080,"G",68],[1347600,"R",78],[1348920,"G",71],[1349440,"R",83],[1352840,"R",81],[1353400,"G",70],[1353920,"R",82],[1355720,"G",71],[1356240,"R",83],[1359640,"R",81],[1360840,"G",69],[1361360,"R",80],[1362560,"G",72],[1363080,"R",83],[1366480,"R",81],[1367040,"G",71],[1367560,"R",82],[1369360,"G",72],[1369880,"R",84],[1373000,"G",71],[1373520,"R",83],[1376160,"G",72],[1376680,"R",83],[1380080,"R",81],[1382120,"G",70],[1382640,"R",81],[1384080,"G",71],[1384600,"R",83],[1386400,"G",72],[1386920,"R",84],[1390440,"G",72],[1390960,"R",84],[1393000,"G",72],[1393520,"R",84],[1395120,"G",71],[1395640,"R",83],[1396800,"G",73],[1397320,"R",84],[1398520,"G",71],[1399040,"R",83],[1400200,"G",72],[1400720,"R",84],[1401920,"G",72],[1402440,"R",84],[1403640,"G",73],[1404160,"R",84],[1407920,"G",71],[1408440,"R",82],[1411840,"R",81],[1412600,"G",68],[1413120,"R",79],[1416520,"R",81],[1417040,"G",71],[1417560,"R",82],[1420960,"R",81],[1421520,"G",68],[1422040,"R",79],[1423840,"G",71],[1424360,"R",83],[1427760,"R",81],[1428320,"G",70],[1428840,"R",81],[1430840,"G",72],[1431360,"R",83],[1433400,"G",72],[1433920,"R",83],[1435120,"G",72],[1435640,"R",84],[1437240,"G",72],[1437760,"R",84],[1439800,"G",72],[1440320,"R",84],[1442360,"G",71],[1442880,"R",83],[1444040,"G",72],[1444560,"R",84],[1445760,"G",72],[1446280,"R",83],[1447440,"G",72],[1447960,"R",84],[1449600,"G",72],[1450120,"R",83],[1451280,"G",73],[1451800,"R",84],[1453440,"G",72],[1453960,"R",83],[1457715,"R",81]], TRACKS=[{"id":1,"title":"İntikam Marşı","start_ms":0,"end_ms":151975},{"id":2,"title":"Adanmış Hayatların Umudu","start_ms":151975,"end_ms":355683},{"id":3,"title":"Çocukluk Aşkımsın Galatasaray","start_ms":355683,"end_ms":532828},{"id":4,"title":"İnandık Biz Sizlere","start_ms":532828,"end_ms":768720},{"id":5,"title":"Sen Var Ya Sen Başımın Tacısın","start_ms":768720,"end_ms":1024163},{"id":6,"title":"Şereftir Seni Sevmek","start_ms":1024163,"end_ms":1326115},{"id":7,"title":"Sahibisin Kalbimin","start_ms":1326115,"end_ms":1457935}], DURATION=1457935;
+const $=id=>document.getElementById(id);
+let device=null,characteristic=null,busy=false,lastTx=-Infinity,lastCue=-1,playing=false,interval=null,objectUrl=null,failures=0,lastPreset='',sent=0,skipped=0,writeMsAvg=0,writeCount=0,runToken=0;
+const BLE_SERVICE=0xFFF0,BLE_WRITE=0xFFF3;
+function status(s,where='info'){$(where).textContent=s}
+function clock(t){t=Math.max(0,Math.floor(t));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+function updateButtons(){const connected=!!characteristic;for(const id of ['red','gold','amber'])$(id).disabled=!connected;$('start').disabled=!(connected&&$('audio').src)}
+function packetRGB(r,g,b){return Uint8Array.from([0x7E,0x07,0x05,0x03,r,g,b,0x10,0xEF])}
+function packetBrightness(v){return Uint8Array.from([0x7E,0x04,0x01,v,0,0,0,0,0xEF])}
+async function write(bytes){if(!characteristic)throw Error('Bluetooth bağlantısı yok');if(characteristic.writeValueWithoutResponse)await characteristic.writeValueWithoutResponse(bytes);else if(characteristic.writeValue)await characteristic.writeValue(bytes);else if(characteristic.writeValueWithResponse)await characteristic.writeValueWithResponse(bytes);else throw Error('WebBLE yazma API destegi yok')}
+function rgbFor(c,b){let scale=Math.max(0,Math.min(100,b))/100;let rgb=c==='R'?[255,0,0]:c==='G'?[255,208,0]:[255,72,0];return rgb.map(x=>Math.round(x*scale))}
+async function apply(c,b,force=false){const rgb=rgbFor(c,b),key=c+':'+b;if(lastPreset===key&&!force)return false;const begin=performance.now();await write(packetRGB(...rgb));const elapsed=performance.now()-begin;writeMsAvg=writeCount===0?elapsed:(0.85*writeMsAvg+0.15*elapsed);writeCount++;lastPreset=key;$('light').style.background=`rgb(${rgb.join(',')})`;return true}
+function findCue(ms){let lo=0,hi=CUES.length-1;while(lo<=hi){let m=(lo+hi)>>1;if(CUES[m][0]<=ms)lo=m+1;else hi=m-1}return Math.max(0,hi)}
+// AI Maestro V17: one absolute-audio-time schedule, never a free-running BLE clock.
+const fxMode='ai';
+function clamp(n,lo,hi){return Math.max(lo,Math.min(hi,n))}
+function outputForCue(idx,ms){
+ const c=CUES[idx],power=Number($('fxPower').value)/100;
+ const strength=clamp(Math.round(c[2]*power),45,95);
+ return [c[1],strength];
+}
+function updateFXMonitor(){
+ const a=$('audio'), ms=Math.max(0,(a.currentTime||0)*1000+Number($('offset').value));
+ const v=outputForCue(findCue(ms),ms),rgb=rgbFor(v[0],v[1]);
+ Array.from($('fxLamps').children).forEach(el=>{el.style.background=`rgb(${rgb.join(',')})`;el.style.boxShadow=`0 0 8px rgba(${rgb.join(',')},.48)`});
+}
+$('fxPower').addEventListener('input',e=>{$('fxPowerLabel').textContent='%'+e.target.value;lastPreset='';lastCue=-1;lastTx=-Infinity;updateFXMonitor()});
+$('fxLamps').innerHTML=Array.from({length:18},()=>'<i></i>').join('');
+let lastFXFrame=0;
+function monitorFX(){if(!playing||document.visibilityState!=='visible')return;const now=performance.now();if(now-lastFXFrame>=90){updateFXMonitor();lastFXFrame=now}}
+async function tick(){
+ if(!playing||!characteristic||busy)return;
+ const a=$('audio');if(a.paused||a.ended||a.seeking)return;
+ const audioMs=a.currentTime*1000;
+ const ms=Math.max(0,audioMs+Number($('offset').value));
+ const idx=findCue(ms),c=outputForCue(idx,ms);
+ const minimum=Math.max(Number($('rate').value),Math.min(650,Math.ceil(writeMsAvg*1.7)));
+ $('timeline').textContent=clock(a.currentTime)+' / '+clock(DURATION/1000);
+ markTrack(audioMs);monitorFX();
+ const preset=c[0]+':'+c[1];
+ // Never stack pending packets: always take the latest color from real audio time.
+ // Retry the current color on a 3s watchdog to recover from dropped no-response BLE writes.
+ if(idx===lastCue && preset===lastPreset && performance.now()-lastTx<3000)return;
+ if(performance.now()-lastTx<minimum)return;
+ const token=runToken;
+ busy=true;
+ try{
+  const missed=lastCue>=0&&idx>lastCue+1?idx-lastCue-1:0;
+  const wrote=await apply(c[0],c[1],(performance.now()-lastTx>=3000));
+  if(token!==runToken)return;
+  skipped+=missed;lastCue=idx;lastTx=performance.now();if(wrote)sent++;
+  failures=0;
+  $('stats').textContent='AI Maestro · Gönderilen: '+sent+' · Atlanan ara olay: '+skipped+' · Kırmızı ana renk · BLE: '+Math.round(writeMsAvg)+' ms';
+ }catch(e){
+  failures++;if(failures<=3)status('LED komut hatası: '+e.message);
+  if(failures>=3){playing=false;status('Bluetooth komutları başarısız. LED bağlantısını yeniden kur.');releaseWakeIfIdle()}
+ }finally{busy=false}
+}
+function scheduler(){if(interval)clearInterval(interval);interval=setInterval(tick,16)}
+function explainBluetoothError(e){
+ const name=e&&e.name?String(e.name):'Bilinmeyen hata';
+ const msg=e&&e.message?String(e.message):String(e);
+ return name+': '+msg;
+}
+async function connectBLE(mode){
+ let stage='Bluetooth izni';
+ try{
+  if(!navigator.bluetooth)throw Error('Safari beacio Bluetooth arayuzunu sunmuyor. beacio uzantisini Safari ayarlarindan etkinlestir.');
+  status('1/4: Cihazı sec...', 'conn');
+  stage='Cihaz secimi';
+  const opts=mode==='service' ? {filters:[{namePrefix:'ELK-BLEDOM',services:[BLE_SERVICE]}]} : {acceptAllDevices:true,optionalServices:[BLE_SERVICE]};
+  status('1/4: Cihaz secimi ('+mode+')...', 'conn');
+  device=await navigator.bluetooth.requestDevice(opts);
+  if(!device)throw Error('Bluetooth secimi bir cihaz dondurmedi');
+  stage='GATT baglantisi';
+  status('2/4: Cihaz secildi, GATT baglantisi kuruluyor...', 'conn');
+  if(!device.gatt)throw Error('Secilen cihaz GATT arayuzunu sunmuyor');
+  device.addEventListener?.('gattserverdisconnected',()=>{characteristic=null;playing=false;status('Bluetooth baglantisi kesildi.','conn');updateButtons()});
+  const server=await device.gatt.connect();
+  stage='FFF0 servisi';
+  status('3/4: Baglandi, FFF0 servisi araniyor...', 'conn');
+  const service=await server.getPrimaryService(BLE_SERVICE);
+  stage='FFF3 karakteristigi';
+  status('4/4: FFF3 yazma karakteristigi araniyor...', 'conn');
+  characteristic=await service.getCharacteristic(BLE_WRITE);
+  if(!characteristic)throw Error('FFF3 karakteristigi bulunamadi');
+  lastPreset='';
+  status('Baglandi: '+(device.name||'LED')+'. FFF3 hazir. Simdi Kirmizi dugmesini test et.','conn');
+  updateButtons();
+ }catch(e){
+  characteristic=null;
+  status('Yontem: '+mode+' | Baglanti asamasi: '+stage+' | Hata: '+explainBluetoothError(e),'conn');
+  updateButtons();
+ }
+}
+// Screen Wake Lock: automatically held while playing or while the dark overlay is enabled.
+// This does NOT change iPhone Settings or allow background BLE after a manual lock.
+let wakeLock=null,nightActive=false,wakePending=null;
+function wantsWake(){return playing||nightActive;}
+function wakeMessage(msg){status(msg,'sleepStatus');}
+async function getWakeLock(force=false){
+ if(!force&&!wantsWake())return false;
+ if(document.visibilityState!=='visible')return false;
+ if(!('wakeLock' in navigator)){
+  wakeMessage('Bu Safari ekran açık tutma özelliğini desteklemiyor. Gösteri boyunca otomatik kilit engellenemiyor.');
+  return false;
+ }
+ if(wakeLock&&!wakeLock.released)return true;
+ if(wakePending)return wakePending;
+ wakePending=(async()=>{
+  try{
+   const lock=await navigator.wakeLock.request('screen');
+   // If playback was stopped during request, do not keep an unnecessary lock.
+   if(!force&&!wantsWake()){await lock.release();return false;}
+   wakeLock=lock;
+   wakeMessage('✓ Ekran açık tutma etkin: iPhone Otomatik Kilit ayarın değişmedi. Safari açıkken otomatik kilit bekletiliyor.');
+   lock.addEventListener('release',()=>{
+    if(wakeLock===lock)wakeLock=null;
+    if(wantsWake())wakeMessage('Ekran açık tutma izni kesildi. Safari görünür olduğunda yeniden denenecek.');
+   });
+   return true;
+  }catch(e){wakeMessage('Ekran açık tutma izni verilemedi: '+(e.message||String(e))+'. Safari ve pil durumunu kontrol et.');return false;}
+  finally{wakePending=null;}
+ })();
+ return wakePending;
+}
+async function releaseWakeIfIdle(){
+ if(wantsWake())return;
+ if(wakePending)await wakePending;
+ if(wakeLock){const lock=wakeLock;wakeLock=null;try{await lock.release();}catch(e){}}
+ wakeMessage('Gösteri durdu: iPhone normal otomatik kilit davranışına döndü.');
+}
+async function enterNight(){nightActive=true;$('nightOverlay').classList.add('active');await getWakeLock();$('nightOverlayStatus').textContent=playing?'Müzik ve LED gösterisi devam ediyor.':'Gösteri henüz başlamamış veya duraklatılmış.';}
+async function exitNight(){nightActive=false;$('nightOverlay').classList.remove('active');await releaseWakeIfIdle();if(playing)wakeMessage('Gösteri sürüyor: ekran açık tutma devam ediyor.');}
+$('nightMode').onclick=enterNight;$('nightExit').onclick=exitNight;
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible'&&wantsWake())getWakeLock();
+ if(document.visibilityState==='hidden'&&playing)wakeMessage('Safari arka plana geçti. Elle ekran kilidinde LED komutları durabilir.');
+});
+$('connect').onclick=()=>connectBLE('service');
+$('connectAll').onclick=()=>connectBLE('all');
+$('audioFile').onchange=e=>{const f=e.target.files?.[0];if(!f)return;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(f);$('audio').src=objectUrl;status('Müzik seçildi: '+f.name+'. LED bağlandıktan sonra Başlat tuşuna bas.');updateButtons()};
+$('start').onclick=async()=>{try{if(!characteristic)throw Error('Önce LED bağlanmalı');if(!$('audio').src)throw Error('Önce MP3 seç');const a=$('audio');if(a.ended){a.currentTime=0;}runToken++;lastCue=-1;lastPreset='';lastTx=-Infinity;sent=0;skipped=0;await getWakeLock(true);await a.play();playing=true;scheduler();tick();status('Gösteri başladı. Otomatik ekran açık tutma istendi.')}catch(e){playing=false;releaseWakeIfIdle();status('Başlatma hatası: '+e.message)}};
+$('pause').onclick=()=>{playing=false;$('audio').pause();releaseWakeIfIdle();status('Duraklatıldı. Başlat tuşuyla devam edebilirsin.');};
+$('stop').onclick=async()=>{playing=false;releaseWakeIfIdle();$('audio').pause();$('audio').currentTime=0;lastCue=-1;status('Gösteri durduruldu.');if(characteristic)try{await apply('A',20)}catch(e){}};
+$('red').onclick=()=>apply('R',100).catch(e=>status(e.message));$('gold').onclick=()=>apply('G',50).catch(e=>status(e.message));$('amber').onclick=()=>apply('A',20).catch(e=>status(e.message));
+function setOffset(ms){ms=Math.max(-500,Math.min(800,Math.round(ms/25)*25));$('offset').value=String(ms);$('offsetLabel').textContent=(ms>0?'+':'')+ms+' ms';$('offsetHelp').textContent=ms>0?'LED, müziğe göre '+ms+' ms öne alınıyor.':ms<0?'LED, müziğe göre '+(-ms)+' ms geriye alınıyor.':'0 ms: ön gönderim kapalı.';lastCue=-1;lastTx=-Infinity}
+$('offset').oninput=e=>setOffset(+e.target.value);
+$('minusOffset').onclick=()=>setOffset(+$('offset').value-50);
+$('plusOffset').onclick=()=>setOffset(+$('offset').value+50);
+$('resetOffset').onclick=()=>setOffset(150);
+$('rate').oninput=e=>{$('rateLabel').textContent=e.target.value+' ms';};$('audio').addEventListener('ended',async()=>{playing=false;releaseWakeIfIdle();try{await apply('A',20)}catch(e){status('Müzik bitti, Amber komutu gönderilemedi: '+e.message);return}status('7 marş sona erdi. Amber %20 açık.');});
+let markedTrack=-1;
+function markTrack(ms){
+ const tr=TRACKS.find(t=>ms>=t.start_ms&&ms<t.end_ms)||TRACKS[TRACKS.length-1];
+ if(markedTrack!==tr.id){markedTrack=tr.id;document.querySelectorAll('#songs button').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.track===tr.id)));}
+ $('currentTrack').textContent=tr.title;
+}
+function resetSeek(){updateFXMonitor();runToken++;lastCue=-1;lastPreset='';lastTx=-Infinity;const a=$('audio');$('timeline').textContent=clock(a.currentTime)+' / '+clock(DURATION/1000);markTrack(a.currentTime*1000);}
+$('audio').addEventListener('seeking',resetSeek);
+$('audio').addEventListener('seeked',()=>{resetSeek();if(playing)tick();});
+$('audio').addEventListener('timeupdate',()=>{if(!playing){$('timeline').textContent=clock($('audio').currentTime)+' / '+clock(DURATION/1000);markTrack($('audio').currentTime*1000);}});
+$('songs').innerHTML=TRACKS.map(t=>`<li><button type="button" data-track="${t.id}"><span>▶ ${t.title}</span><small>${clock(t.start_ms/1000)}</small></button></li>`).join('');
+document.querySelectorAll('#songs button').forEach(b=>b.addEventListener('click',()=>{
+ const a=$('audio');if(!a.src||a.readyState<1){status('Önce MP3 dosyasını seç ve yüklenmesini bekle.');return;}
+ const tr=TRACKS.find(t=>t.id===+b.dataset.track);if(!tr)return;
+ try{a.currentTime=tr.start_ms/1000;resetSeek();if(playing&&a.paused){a.play().catch(e=>status('Oynatma hatası: '+e.message));}status(tr.title+(playing?' · Müzik ve LED bu marşa geçti.':' · Başlat tuşuyla devam et.'));}catch(e){status('Marşa geçilemedi: '+e.message);}
+}));
+markTrack(0);$('timeline').textContent='00:00 / '+clock(DURATION/1000);updateFXMonitor();
+</script></body></html>
