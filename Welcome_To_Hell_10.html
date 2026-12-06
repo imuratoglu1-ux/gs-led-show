@@ -109,7 +109,7 @@ select{max-width:65%;border-radius:9px;padding:8px;border:1px solid #494550;back
         <button id="pause" class="btn-secondary" disabled>⏸ Duraklat</button>
         <button id="stop" class="btn-danger" disabled>■ Durdur</button>
       </div>
-      <button id="amberBtn" class="btn-amber" type="button" disabled>🟠 Maç İzleme · Orange %50</button>
+      <button id="amberBtn" class="btn-amber" type="button" disabled>🟠 Maç İzleme · Orange %20</button>
       <button id="nightMode" class="btn-ghost" type="button">🌙 Karanlık Stadyum Modu</button>
       <div class="status gold" id="info">Orijinal MP3 dosyasını seç; LED’e bağlan veya ön izle.</div>
     </div>
@@ -187,7 +187,7 @@ const STEM_LEVELS=Uint8Array.from(atob("AAAAAAAAAAAAAAAAAAACAQAABgUAAAkIAAALCQAA
 /* V21: Source-specific offline choreography, one media-clock scheduler, one GATT write at a time.
    No runtime audio analysis, no stale cue replay, no unbounded command queue. */
 const BLE_SERVICE=0xFFF0, BLE_WRITE=0xFFF3;
-const AMBER=[128,64,0]; // 50% of RGB orange (255,128,0)
+const AMBER=[51,26,0]; // 20% of RGB orange (255,128,0)
 const $=id=>document.getElementById(id), audio=$('audio');
 const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
 const fmt=sec=>{sec=Math.max(0,Math.floor(sec||0));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');};
@@ -214,7 +214,7 @@ function mediaMs(){return clamp((Number(audio.currentTime)||0)*1000,0,DURATION);
 function rgbFor(hue,pct){const p=clamp(pct,0,100)/100;return [Math.round(255*p),hue===1?Math.round(yellowGreen*p):0,0];}
 function cueState(ms,paused=false){const c=findCue(ms);let pct=paused?Math.min(45,c[2]):Math.min(flashStrength,c[2]);if(gentle){const gc=findCue(Math.floor(ms/1000)*1000);pct=paused?25:30;return {rgb:rgbFor(gc[1],pct),pct,hue:gc[1],kind:0};}return {rgb:rgbFor(c[1],pct),pct,hue:c[1],kind:c[3]};}
 function desired(ms){
-  if(mode==='orange')return {rgb:AMBER,pct:50,hue:2,kind:0};
+  if(mode==='orange')return {rgb:AMBER,pct:20,hue:2,kind:0};
   if(mode==='test')return {rgb:rgbFor(testHue,100),pct:100,hue:testHue,kind:2};
   if(mode==='show')return cueState(ms);
   if(mode==='paused')return cueState(ms,true);
@@ -253,7 +253,7 @@ function updateUI(){
 }
 function statusForMode(){
   if(mode==='show')text('info',buffering?'Müzik bekleniyor; zaman çizelgesi duraklatıldı.':link?'Stadyum gösterisi · müzik saatine bağlı.':'Ön izleme · LED bağlantısı bekleniyor / yok.');
-  else if(mode==='orange')text('info',link&&link.lastKey===keyOf(AMBER)&&link.lastRev===modeRev?'Maç izleme · Orange %50 gönderildi. Ekranı kilitleyebilirsin.':'Maç izleme · Orange %50 komutu bekleniyor.');
+  else if(mode==='orange')text('info',link&&link.lastKey===keyOf(AMBER)&&link.lastRev===modeRev?'Maç izleme · Orange %20 gönderildi. Ekranı kilitleyebilirsin.':'Maç izleme · Orange %20 komutu bekleniyor.');
   else if(mode==='paused')text('info','Duraklatıldı · devam ettiğinde müziğin kaldığı yerden eşleşir.');
   else if(mode==='test')text('info',(testHue?'Sarı':'Kırmızı')+' %100 renk testi.');
   else text('info',mediaReady?(link?'Hazır. Gösteriyi başlat.':'Marş dosyası hazır. LED’e bağlan veya ön izle.'):'Yeni GS_On_Mars.mp3 dosyasını seç.');
