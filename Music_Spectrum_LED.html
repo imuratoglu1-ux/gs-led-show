@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10101a"><title>Music Spectrum LED</title>
+<style>
+:root{color-scheme:dark;--yellow:#a7e7ff;--red:#a855f7;--bg:#10101a;--card:#1d1e2b;--muted:#b7bed3}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#283b69,var(--bg) 60%);color:#fff;font:15px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;min-height:100dvh}main{max-width:520px;margin:auto;padding:24px 15px 50px}header{text-align:center;margin:12px 0 22px}header small{color:var(--yellow);font-weight:800;letter-spacing:3px}h1{font-size:30px;letter-spacing:-1px;margin:7px 0 4px}p{margin:5px 0;color:var(--muted)}section{border:1px solid #ffffff20;background:var(--card);border-radius:19px;padding:16px;margin:12px 0}h2{font-size:16px;margin:0 0 12px}.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}button{font:inherit;font-weight:750;color:white;background:#30364b;border:0;border-radius:12px;padding:13px 10px;width:100%;cursor:pointer;margin:4px 0}button.primary{background:var(--yellow);color:#111b26}button.red{background:#7353b8}button:disabled{opacity:.45;cursor:default}.status{font-size:13px;color:var(--muted);margin:8px 0;overflow-wrap:anywhere}.ok{color:#98e6bb}.warn{color:#ffcb69}.orb{height:116px;border-radius:15px;background:#473100;border:1px solid #ffffff20;transition:background .12s,box-shadow .12s;margin-bottom:12px}.label{font-weight:800;text-align:center;letter-spacing:1.5px}.meter{height:7px;background:#30364b;border-radius:8px;overflow:hidden;margin:5px 0 12px}.meter>div{height:100%;width:0;background:var(--yellow);border-radius:8px}.meter.red>div{background:#fc77a9}.mini{font-size:12px;color:var(--muted)}label.setting{display:flex;justify-content:space-between;font-weight:650;margin:12px 0 2px}input[type=range]{width:100%;accent-color:var(--yellow);margin:4px 0 9px}select{font:inherit;background:#30364b;color:white;border:1px solid #ffffff20;border-radius:10px;padding:10px;width:100%;margin:6px 0}input[type=file]{max-width:100%;margin:8px 0}details summary{cursor:pointer;color:var(--muted)}audio{width:100%;margin:8px 0}#night{display:none;position:fixed;inset:0;background:#000;z-index:20;align-items:center;justify-content:center;flex-direction:column;color:#555}#night.on{display:flex}#night button{width:auto;background:#111;color:#999;margin-top:24px}#dot{width:12px;height:12px;border-radius:50%;background:#332000}footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
+
+header small{color:#b5afff}h1{font-size:32px;letter-spacing:-1.2px}header p{font-size:14px}.orb{height:170px;transition:background .11s linear,box-shadow .11s linear}.meter.high>div{background:#84d7ff}.colorTest{display:flex;align-items:center;gap:10px;margin-top:8px}.colorTest input{width:64px;height:45px;padding:3px;border:1px solid #ffffff35;border-radius:12px;background:#30364b;cursor:pointer;flex:none}.colorTest button{flex:1}.spectrum{height:6px;background:linear-gradient(90deg,#ff3131,#ff9800,#ffe100,#52ee18,#13e2d4,#2775ff,#9c3cff,#ff36bc,#ff3131);border-radius:8px;margin-top:12px}.current{display:flex;justify-content:center;align-items:center;gap:8px}.swatch{height:14px;width:14px;border-radius:50%;background:#ffb000;border:1px solid #ffffff55}.note{font-size:12px;color:var(--muted);line-height:1.5}details summary{font-weight:650;margin:6px 0}button.primary{background:linear-gradient(105deg,#86cfff,#c6a9ff);color:#111b26}
+</style></head><body><main><header><small>LIVE AUDIO · FULL RGB</small><h1>MUSIC SPECTRUM</h1><p>Müziğe duyarlı, tüm renklerde RGB LED</p></header>
+<section><h2>Canlı ışık</h2><div id="orb" class="orb"></div><div class="current"><span id="swatch" class="swatch"></span><div id="color" class="label">AMBER · %20</div></div><div class="spectrum"></div><div class="mini">Bas / davul</div><div class="meter red"><div id="bass"></div></div><div class="mini">Melodi / vokal frekansları</div><div class="meter"><div id="mid"></div></div><div class="mini">Tiz / ritim detayları</div><div class="meter high"><div id="high"></div></div><div id="audioStatus" class="status">Ses analizi kapalı.</div></section>
+<section><h2>1 · Bluetooth LED</h2><button id="connect" class="primary">LED'e bağlan</button><button id="all">Tüm Bluetooth cihazlarını göster</button><div id="ble" class="status">Bağlı değil · ELK-BLEDOM</div><div class="colorTest"><input id="testColor" type="color" value="#e100ff" aria-label="LED test rengi"><button id="test" type="button">Seçili rengi test et</button></div><button id="disconnect" disabled>Bağlantıyı kes</button><div id="sent" class="status">Henüz fiziksel LED komutu gönderilmedi.</div></section>
+<section><h2>2 · Ses kaynağı</h2><button id="mic" class="primary">Mikrofonu başlat</button><button id="stop">Durdur · amber %20</button><details><summary>Müzik dosyası oynat (MP3 / diğer sesler)</summary><input type="file" accept="audio/*" id="file"><audio id="player" controls preload="none"></audio><button id="fileStart">Dosya ile başlat</button></details><button id="dim">Karanlık ekran</button><div id="wake" class="status">Ekran açık tutma: kapalı</div></section>
+<section><h2>3 · Işık ayarları</h2><label class="setting" for="mode">Renk geçişi</label><select id="mode"><option value="rhythm">Otomatik · ritim ve tüm renkler</option><option value="soft">Akıcı · yumuşak renk geçişleri</option></select><details><summary>İsteğe bağlı ayarlar</summary><label class="setting" for="sens">Ses hassasiyeti <span id="sv">55%</span></label><input id="sens" type="range" min="0" max="100" value="55"><label class="setting" for="bright">Maksimum parlaklık <span id="bv">100%</span></label><input id="bright" type="range" min="10" max="100" value="100"></details><p class="note">Güçlü bas darbeleri daha parlak renk vurguları oluşturur. Melodi ve tizlerin enerji dağılımı renk tonunu yönlendirir. Tüm RGB renkleri, doygun tonlar, pastel tonlar ve yumuşak RGB beyazı otomatik dolaşır. Sessizlikte amber ışık. Renk testinde LED’in desteklediği herhangi bir RGB değeri seçilebilir.</p></section><footer>Ses cihaz içinde analiz edilir, kaydedilmez ve sunucuya gönderilmez. Ekranı kilitleme; karanlık ekranı kullan.</footer></main><div id="night"><div id="dot"></div><div style="margin-top:12px">CANLI SES MODU</div><button id="undim">Ekrana dön</button></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), player=$('player');
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const packet=rgb=>Uint8Array.from([0x7e,0x07,0x05,0x03,...rgb,0x10,0xef]);
+let dev=null,ch=null,connecting=false,busy=false,epoch=0,lastKey='',lastAt=0,lastSuccess=0,desired=[51,29,0],pendingTimer=null;
+function status(id,t,cls=''){const el=$(id);el.textContent=t;el.className='status '+cls;}
+function controls(){ $('connect').disabled=connecting||!!ch; $('all').disabled=connecting||!!ch; $('disconnect').disabled=!dev&&!connecting; }
+function timeout(p,ms){let timer;return Promise.race([Promise.resolve(p),new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('Zaman aşımı')),ms))]).finally(()=>clearTimeout(timer));}
+function drop(message){epoch++;const d=dev;ch=null;dev=null;busy=false;connecting=false;lastKey='';try{d?.removeEventListener('gattserverdisconnected',lost);d?.gatt?.disconnect();}catch(_){}status('ble',message,'warn');controls();}
+function lost(){drop('Bluetooth koptu. LED\'e bağlan düğmesiyle yeniden bağlan.');}
+async function connect(all){if(connecting||ch)return;const bt=navigator.bluetooth;if(!bt||typeof bt.requestDevice!=='function'){status('ble','Bluetooth API erişilemiyor. Glow/Bluefy içinde aç; uygulamanın Bluetooth iznini kontrol et. HTTPS: '+(window.isSecureContext?'evet':'hayır'),'warn');return;} connecting=true;controls();const e=++epoch;try{const options=all?{acceptAllDevices:true,optionalServices:[0xfff0]}:{filters:[{namePrefix:'ELK-BLEDOM'}],optionalServices:[0xfff0]};const d=await bt.requestDevice(options);if(e!==epoch)return;dev=d;d.addEventListener('gattserverdisconnected',lost);status('ble','Bağlanıyor...');const s=await timeout(d.gatt.connect(),6500);const service=await timeout(s.getPrimaryService(0xfff0),6500);const c=await timeout(service.getCharacteristic(0xfff3),6500);if(e!==epoch)return;ch=c;lastKey='';lastAt=0;status('ble','Bağlandı: '+(d.name||'ELK-BLEDOM'),'ok');}catch(err){if(e===epoch)drop('Bağlantı kurulamadı: '+(err.message||err));}finally{if(e===epoch){connecting=false;controls();pump();}}}
+function write(c,bytes){const p=c.properties;if(typeof c.writeValueWithoutResponse==='function'&&(!p||p.writeWithoutResponse!==false))return c.writeValueWithoutResponse(bytes);if(typeof c.writeValueWithResponse==='function'&&(!p||p.write!==false))return c.writeValueWithResponse(bytes);if(typeof c.writeValue==='function')return c.writeValue(bytes);throw Error('GATT yazma desteklenmiyor');}
+async function pump(){if(!ch||busy)return;const now=performance.now(),key=desired.join(',');if(now-lastAt<95||(key===lastKey&&now-lastSuccess<2500))return;const c=ch,e=epoch,rgb=desired.slice();busy=true;lastAt=now;try{await timeout(write(c,packet(rgb)),1100);if(e!==epoch)return;lastKey=key;lastSuccess=performance.now();status('sent','Son gönderilen RGB: '+key,'ok');}catch(err){if(e===epoch)drop('LED yazma hatası: '+(err.message||err));}finally{if(e===epoch)busy=false;}}
+setInterval(pump,65);
+let ctx=null,an=null,stream=null,micNode=null,mediaNode=null,sourceType='',active=false,starting=false,audioEpoch=0,frame=0,freq=null,wakeLock=null,objectUrl=null;
+const wrapHue=h=>((h%360)+360)%360;
+const hueDelta=(a,b)=>((b-a+540)%360)-180;
+const blendHue=(a,b,k)=>wrapHue(a+hueDelta(a,b)*k);
+const names=['KIRMIZI','TURUNCU','SARI','YEŞİL','TURKUAZ','MAVİ','MOR','PEMBE'];
+function hueName(h){const a=wrapHue(h);return a<15||a>=345?names[0]:a<47?names[1]:a<78?names[2]:a<160?names[3]:a<200?names[4]:a<260?names[5]:a<310?names[6]:names[7];}
+function hsv(h,s,v){h=wrapHue(h)/60;s=clamp(s,0,1);v=clamp(v,0,1);const i=Math.floor(h),f=h-i,p=v*(1-s),q=v*(1-f*s),t=v*(1-(1-f)*s);return [[v,t,p],[q,v,p],[p,v,t],[p,q,v],[t,p,v],[v,p,q]][i].map(c=>Math.round(c*255));}
+function displayRGB(rgb,label,p){desired=rgb.map(x=>clamp(Math.round(x),0,255));const css='rgb('+desired.join(',')+')';$('orb').style.background=css;$('orb').style.boxShadow='0 0 '+Math.round(p/3)+'px '+css;$('dot').style.background=css;$('swatch').style.background=css;$('color').textContent=label+' · %'+Math.round(p);pump();}
+function setColor(h,p,sat=1,label=hueName(h)){p=clamp(Math.round(p/2)*2,0,100);displayRGB(hsv(h,sat,p/100),label,p);}
+let hue=34,level=20,lastTick=0,lastBeat=-Infinity,beatUntil=0,beatHue=0,lowAvg=0,rmsAvg=.22,initAt=0,phase=34,bassEnergy=0,midEnergy=0,highEnergy=0,quietSince=null,previousLow=0,sat=1,satClock=0;
+// Full-range saturation: vivid -> pastel -> RGB white -> vivid.
+function saturationTarget(clock,texture){
+ const t=clock%18000;
+ const full=clamp(1-.025*texture,0,1);
+ if(t<10500)return 1;
+ if(t<12800)return 1-(t-10500)/2300*.65;
+ if(t<14500)return .35*(1-(t-12800)/1700);
+ if(t<15800)return 0;
+ return full*(t-15800)/2200;
+}
+function rmsBand(lo,hi){let a=Math.max(1,Math.ceil(lo*an.fftSize/ctx.sampleRate)),b=Math.min(freq.length-1,Math.floor(hi*an.fftSize/ctx.sampleRate));let sum=0,n=0;for(let i=a;i<=b;i++){let v=freq[i]/255;sum+=v*v;n++;}return Math.sqrt(sum/Math.max(1,n));}
+function loop(t){
+ if(!active)return;frame=requestAnimationFrame(loop);const dt=Math.min(150,t-lastTick||50);if(t-lastTick<50)return;lastTick=t;
+ an.getByteFrequencyData(freq);
+ const low=rmsBand(45,185),mid=rmsBand(220,2400),high=rmsBand(2400,6500);
+ const overall=.42*low+.43*mid+.15*high,sens=+$('sens').value/100,cap=+$('bright').value,soft=$('mode').value==='soft';
+ const floor=.15-.10*sens;
+ const silent=overall<floor&&Math.max(low,mid,high)<floor+.06;
+ if(silent){if(quietSince===null)quietSince=t;}else{quietSince=null;}
+ const idle=quietSince!==null&&t-quietSince>=350;
+ const beat=!silent&&t-initAt>=500&&low>floor+.06&&low-lowAvg>(.092-.050*sens)&&low-previousLow>.018&&low>mid*.68&&t-lastBeat>=(soft?700:420);
+ const relative=overall/Math.max(.13,rmsAvg);
+ bassEnergy+=(low-bassEnergy)*.28;midEnergy+=(mid-midEnergy)*.28;highEnergy+=(high-highEnergy)*.28;
+ if(!silent){
+   // The spectrum advances through every hue even for steady vocals.
+   phase=wrapHue(phase+dt*(soft?.019:.043)*(0.65+relative*.5));
+   satClock+=dt*clamp(.75+.25*relative,.75,1.35);
+   if(beat){lastBeat=t;phase=wrapHue(phase+43);beatHue=phase;beatUntil=t+(soft?450:300);}
+ }
+ const total=bassEnergy+midEnergy+highEnergy+.001;
+ const tint=90*(highEnergy-bassEnergy)/total+22*(midEnergy/total);
+ const accent=!silent&&t<beatUntil;
+ const targetHue=idle?34:accent?beatHue:wrapHue(phase+tint);
+ const k=idle?.18:accent?(soft?.19:.52):(soft?.09:.20);
+ hue=blendHue(hue,targetHue,k);
+ // White and pastel phases are deliberate, gradual transitions, not strobing.
+ const targetSat=idle?1:saturationTarget(satClock,highEnergy/total);
+ sat+=(targetSat-sat)*(soft?.12:.18);
+ if(targetSat===0&&sat<.025)sat=0;
+ if(targetSat===1&&sat>.98)sat=1;
+ let target=idle?Math.min(15,cap):silent?Math.min(20,cap):accent?cap:clamp((.25+.31*overall+.19*relative+.15*sens)*cap,Math.min(18,cap),cap*.85);
+ if(soft&&!idle)target=Math.min(target,cap*.80);
+ // Limit brightness changes during the white section to avoid sudden white flashes.
+ if(!idle&&sat<.3)target=Math.min(target,cap*(.55+sat*.42));
+ level+=(target-level)*(target>level?(soft?.24:.62):(soft?.15:.27));
+ lowAvg=lowAvg*.93+low*.07;rmsAvg=rmsAvg*.985+overall*.015;previousLow=low;
+ setColor(hue,Math.min(cap,level),sat,idle?'AMBER':sat<.04?'BEYAZ':sat<.45?'PASTEL '+hueName(hue):hueName(hue));
+ $('bass').style.width=clamp(low*100,0,100)+'%';$('mid').style.width=clamp(mid*100,0,100)+'%';$('high').style.width=clamp(high*100,0,100)+'%';
+}
+function createAudio(){if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio desteklenmiyor');ctx=new AC();an=ctx.createAnalyser();an.fftSize=2048;an.minDecibels=-85;an.maxDecibels=-20;an.smoothingTimeConstant=.50;freq=new Uint8Array(an.frequencyBinCount);}return ctx.resume();}
+function stopAudio(park=true){audioEpoch++;active=false;starting=false;cancelAnimationFrame(frame);try{micNode?.disconnect();}catch(_){}micNode=null;stream?.getTracks().forEach(t=>t.stop());stream=null;if(mediaNode){try{mediaNode.disconnect();}catch(_){}}player.pause();sourceType='';$('bass').style.width='0';$('mid').style.width='0';$('high').style.width='0';$('mic').disabled=false;$('fileStart').disabled=false;status('audioStatus','Ses analizi kapalı.');if(park)setColor(34,Math.min(20,+$('bright').value),1,'AMBER');if(!$('night').classList.contains('on'))releaseWake();}
+function begin(type){active=true;starting=false;sourceType=type;initAt=performance.now();lastTick=initAt-50;lastBeat=-Infinity;beatUntil=0;beatHue=34;lowAvg=0;rmsAvg=.22;previousLow=0;bassEnergy=midEnergy=highEnergy=0;quietSince=null;phase=hue=34;sat=1;satClock=0;level=20;$('mic').disabled=false;$('fileStart').disabled=false;status('audioStatus',type==='mic'?'Mikrofon aktif · ortam sesi dinleniyor.':'MP3 aktif · dosya sesi analiz ediliyor.','ok');acquireWake();frame=requestAnimationFrame(loop);}
+async function startMic(){if(starting)return;stopAudio(false);if(!navigator.mediaDevices?.getUserMedia){status('audioStatus','Glow mikrofon erişimi sunmuyor veya sayfa HTTPS değil. MP3 seçeneğini dene.','warn');return;}starting=true;const e=++audioEpoch;$('mic').disabled=true;status('audioStatus','Mikrofon izni bekleniyor...');try{await createAudio();const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});if(e!==audioEpoch){s.getTracks().forEach(t=>t.stop());return;}stream=s;micNode=ctx.createMediaStreamSource(s);micNode.connect(an);begin('mic');}catch(err){if(e===audioEpoch){stopAudio();status('audioStatus','Mikrofon açılamadı: '+(err.message||err)+'. iOS mikrofon iznini kontrol et.','warn');}}}
+async function startFile(){if(starting)return;if(!player.src){status('audioStatus','Önce bir ses dosyası seç.','warn');return;}stopAudio(false);starting=true;const e=++audioEpoch;$('fileStart').disabled=true;try{await createAudio();if(e!==audioEpoch)return;if(!mediaNode)mediaNode=ctx.createMediaElementSource(player);mediaNode.connect(an);mediaNode.connect(ctx.destination);await player.play();if(e!==audioEpoch)return;begin('file');}catch(err){if(e===audioEpoch){stopAudio();status('audioStatus','Dosya oynatılamadı: '+(err.message||err),'warn');}}}
+let wakePending=false;async function acquireWake(){if(wakeLock||wakePending||document.visibilityState!=='visible')return;if(!navigator.wakeLock){status('wake','Bu tarayıcı ekranı açık tutmayı desteklemiyor. Kilitleme.','warn');return;}wakePending=true;try{const w=await navigator.wakeLock.request('screen');if(!active&&!$('night').classList.contains('on')){await w.release();return;}wakeLock=w;status('wake','Ekran açık tutuluyor.','ok');w.addEventListener('release',()=>{if(wakeLock===w){wakeLock=null;status('wake','Ekran açık tutma serbest.','warn');}});}catch(_){status('wake','Ekran kilidi engellenemedi. Kilitleme.','warn');}finally{wakePending=false;}}
+function releaseWake(){const w=wakeLock;wakeLock=null;if(w)w.release().catch(()=>{});status('wake','Ekran açık tutma: kapalı');}
+$('connect').onclick=()=>connect(false);$('all').onclick=()=>connect(true);$('disconnect').onclick=()=>drop('Bluetooth bağlantısı kapatıldı.');$('mic').onclick=startMic;$('stop').onclick=()=>stopAudio();$('fileStart').onclick=startFile;
+$('test').onclick=()=>{stopAudio(false);const hex=$('testColor').value;const p=+$('bright').value;const rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16)*p/100);displayRGB(rgb,hex.toUpperCase(),p);};
+$('file').onchange=()=>{stopAudio();if(objectUrl)URL.revokeObjectURL(objectUrl);const f=$('file').files[0];if(f){objectUrl=URL.createObjectURL(f);player.src=objectUrl;}else{player.removeAttribute('src');objectUrl=null;}};player.addEventListener('ended',()=>{if(sourceType==='file')stopAudio();});
+$('dim').onclick=()=>{$('night').classList.add('on');acquireWake();};$('undim').onclick=()=>{$('night').classList.remove('on');if(!active)releaseWake();};
+$('sens').oninput=()=>{$('sv').textContent=$('sens').value+'%';};$('bright').oninput=()=>{$('bv').textContent=$('bright').value+'%';if(!active)setColor(34,Math.min(20,+$('bright').value),1,'AMBER');};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(active||$('night').classList.contains('on')))acquireWake();});window.addEventListener('pagehide',()=>{stopAudio(false);if(dev)drop('Sayfa kapandı.');});controls();setColor(34,20,1,'AMBER');
+</script></body></html>
